@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>si-Kendis — Sistem Informasi Manajemen Kendaraan Dinas</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- HALAMAN LOGIN -->
+  <section id="login-view" class="login-wrapper">
+    <div class="login-card">
+      <div class="brand-header">
+        <img src="tut-wuri-handayani.svg" alt="Logo Tut Wuri Handayani" class="brand-logo" />
+        <div>
+          <div class="brand-title">si-Kendis</div>
+          <div class="brand-subtitle">Sistem Informasi Manajemen Kendaraan Dinas</div>
+        </div>
+      </div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required autocomplete="current-password" />
+        </div>
+        <button type="submit" id="btn-login" class="btn btn-primary">Masuk</button>
+        <div id="login-error" class="alert-error hidden"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- DASHBOARD UTAMA -->
+  <section id="dashboard-view" class="hidden">
+    <header class="navbar">
+      <div class="nav-brand">
+        <button type="button" id="btn-toggle-sidebar" class="sidebar-toggle-btn" aria-label="Buka Menu">&#9776;</button>
+        <img src="tut-wuri-handayani.svg" alt="Logo Tut Wuri Handayani" class="brand-logo" />
+        <div>
+          <div class="brand-title">si-Kendis</div>
+          <div class="brand-subtitle">Sistem Informasi Manajemen Kendaraan Dinas</div>
+        </div>
+      </div>
+      <div class="nav-user">
+        <span id="user-info">-</span>
+        <button type="button" id="btn-logout" class="btn btn-accent btn-sm">Keluar</button>
+      </div>
+    </header>
+
+    <div class="app-layout">
+      <aside id="app-sidebar" class="sidebar" aria-label="Menu Utama">
+        <nav class="sidebar-nav">
+          <button type="button" class="tab-btn active" data-tab="tab-dashboard">
+            <span class="tab-btn-label">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+              Dashboard
+            </span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="tab-users">
+            <span class="tab-btn-label">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              Data User
+            </span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="tab-vehicles">
+            <span class="tab-btn-label">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
+              Master Kendaraan
+            </span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="tab-mutations">
+            <span class="tab-btn-label">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+              Mutasi Pengguna
+            </span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="tab-tax">
+            <span class="tab-btn-label">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Masa Pajak
+            </span>
+            <span id="nav-badge-tax" class="nav-badge hidden">0</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="tab-services">
+            <span class="tab-btn-label">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              Servis Kendaraan
+            </span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="tab-loans">
+            <span class="tab-btn-label">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+              Peminjaman Kendaraan
+            </span>
+            <span id="nav-badge-loans" class="nav-badge hidden">0</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="tab-reports">
+            <span class="tab-btn-label">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+              Laporan
+            </span>
+          </button>
+        </nav>
+      </aside>
+      <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+
+      <main class="main-content">
+        <div id="global-alert-error" class="alert-error hidden"></div>
+        <div id="global-alert-success" class="alert-success hidden"></div>
+
+        <!-- TAB 1: DASHBOARD (RINGKASAN SEMUA MODUL) -->
+        <div id="tab-dashboard" class="tab-content">
+          <div class="section-header">
+            <h2 class="section-title">Dashboard Ringkasan Sistem</h2>
+            <button type="button" id="btn-refresh-dashboard" class="btn btn-primary btn-sm">Muat Ulang</button>
+          </div>
+
+          <div class="dashboard-section-title">Master Kendaraan &amp; Masa Pajak</div>
+          <div class="summary-grid">
+            <div class="card stat-card-clickable" data-jump-tab="tab-vehicles">
+              <div class="stat-label">Total Kendaraan Aktif</div>
+              <div id="stat-total-vehicles" class="stat-value">0</div>
+            </div>
+            <div class="card stat-card-clickable" data-jump-tab="tab-vehicles">
+              <div class="stat-label">Unit Tersedia</div>
+              <div id="stat-available-vehicles" class="stat-value">0</div>
+            </div>
+            <div class="card stat-card-clickable" data-jump-tab="tab-vehicles">
+              <div class="stat-label">Unit Dipinjam</div>
+              <div id="stat-borrowed-vehicles" class="stat-value">0</div>
+            </div>
+            <div class="card stat-card-clickable" data-jump-tab="tab-vehicles">
+              <div class="stat-label">Unit Servis / Rusak Berat</div>
+              <div id="stat-service-vehicles" class="stat-value">0</div>
+            </div>
+            <div class="card stat-card-clickable" data-jump-tab="tab-tax">
+              <div class="stat-label">Jatuh Tempo Pajak ≤ 30 Hari</div>
+              <div id="stat-tax-alerts" class="stat-value">0</div>
+            </div>
+          </div>
+
+          <div class="dashboard-section-title">Servis Kendaraan (Semua Status)</div>
+          <div class="summary-grid">
+            <div class="card stat-card-clickable" data-jump-tab="tab-services">
+              <div class="stat-label">Total Pengajuan Servis</div>
+              <div id="stat-services-total" class="stat-value">0</div>
+            </div>
+            <div class="card stat-card-clickable" data-jump-tab="tab-services">
+              <div class="stat-label">Servis Proses (Di Bengkel)</div>
+              <div id="stat-services-proses" class="stat-value">0</div>
+            </div>
+            <div class="card stat-card-clickable" data-jump-tab="tab-services">
+              <div class="stat-label">Servis Selesai</div>
+              <div id="stat-services-selesai" class="stat-value">0</div>
+            </div>
+          </div>
+
+          <div class="dashboard-section-title">Peminjaman Kendaraan (Semua Status)</div>
+          <div class="summary-grid">
+            <div class="card stat-card-clickable" data-jump-tab="tab-loans">
+              <div class="stat-label">Total Pengajuan Peminjaman</div>
+              <div id="stat-loans-total" class="stat-value">0</div>
+            </div>
+            <div class="card stat-card-clickable" data-jump-tab="tab-loans">
+              <div class="stat-label">Pending</div>
+              <div id="stat-loans-pending" class="stat-value">0</div>
+            </div>
+            <div class="card stat-card-clickable" data-jump-tab="tab-loans">
+              <div class="stat-label">Disetujui</div>
+              <div id="stat-loans-approved" class="stat-value">0</div>
+            </div>
+            <div class="card stat-card-clickable" data-jump-tab="tab-loans">
+              <div class="stat-label">Sedang Dipakai</div>
+              <div id="stat-loans-active" class="stat-value">0</div>
+            </div>
+            <div class="card stat-card-clickable" data-jump-tab="tab-loans">
+              <div class="stat-label">Selesai</div>
+              <div id="stat-loans-done" class="stat-value">0</div>
+            </div>
+            <div class="card stat-card-clickable" data-jump-tab="tab-loans">
+              <div class="stat-label">Ditolak</div>
+              <div id="stat-loans-rejected" class="stat-value">0</div>
+            </div>
+            <div class="card stat-card-clickable" data-jump-tab="tab-loans">
+              <div class="stat-label">Peminjaman Jatuh Tempo / Terlewat</div>
+              <div id="stat-loan-alerts" class="stat-value">0</div>
+            </div>
+          </div>
+
+          <div class="dashboard-section-title">Data User &amp; Mutasi Pengguna</div>
+          <div class="summary-grid">
+            <div class="card stat-card-clickable" data-jump-tab="tab-users">
+              <div class="stat-label">User Aktif / Total User</div>
+              <div id="stat-users-summary" class="stat-value">0 / 0</div>
+            </div>
+            <div class="card stat-card-clickable" data-jump-tab="tab-mutations">
+              <div class="stat-label">Total Mutasi Tercatat</div>
+              <div id="stat-mutations-total" class="stat-value">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB MASA PAJAK (H-30) -->
+        <div id="tab-tax" class="tab-content hidden">
+          <div class="card">
+            <div class="section-header">
+              <h2 class="section-title">Peringatan Masa Pajak Kendaraan (≤ 30 Hari)</h2>
+              <button type="button" id="btn-refresh-tax" class="btn btn-primary btn-sm">Muat Ulang</button>
+            </div>
+
+            <!-- Form Catat Perpanjangan Pajak -->
+            <form id="tax-payment-form" class="panel-form hidden">
+              <div id="tax-form-title" class="panel-title">Catat Perpanjangan Pajak</div>
+              <input type="hidden" id="t-id-kendaraan" />
+              <input type="hidden" id="t-jenis-pajak" />
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="t-info-kendaraan">Kendaraan &amp; Jenis Pajak</label>
+                  <input type="text" id="t-info-kendaraan" readonly />
+                </div>
+                <div class="form-group">
+                  <label for="t-tgl-lama">Jatuh Tempo Lama</label>
+                  <input type="date" id="t-tgl-lama" readonly />
+                </div>
+                <div class="form-group">
+                  <label for="t-tgl-baru">Jatuh Tempo Baru</label>
+                  <input type="date" id="t-tgl-baru" required />
+                </div>
+                <div class="form-group hidden" id="wrap-pajak-tahunan-ikut">
+                  <label for="t-tgl-tahunan-ikut">Jatuh Tempo Pajak Tahunan Baru <small>(otomatis ikut diperbarui)</small></label>
+                  <input type="date" id="t-tgl-tahunan-ikut" />
+                </div>
+                <div class="form-group">
+                  <label for="t-tgl-bayar">Tanggal Bayar</label>
+                  <input type="date" id="t-tgl-bayar" required />
+                </div>
+                <div class="form-group">
+                  <label for="t-biaya">Biaya Pajak (Rp)</label>
+                  <input type="number" id="t-biaya" min="0" placeholder="Contoh: 2500000" required />
+                </div>
+                <div class="form-group">
+                  <label for="t-bukti-file">Upload Bukti / Scan STNK (JPG) <small>(opsional, kompresi otomatis)</small></label>
+                  <input type="file" id="t-bukti-file" accept=".jpg,.jpeg,image/jpeg" />
+                </div>
+              </div>
+
+              <div id="t-bukti-preview-wrap" class="bast-preview-wrap hidden" style="margin-top: 12px;">
+                <img id="t-bukti-preview-img" alt="Preview Bukti STNK" style="width: 72px; height: 72px; border-radius: 6px; object-fit: cover;" />
+                <div class="bast-preview-meta">
+                  <strong>Bukti / Scan STNK</strong>
+                  <div id="t-bukti-size-info"></div>
+                  <button type="button" id="btn-clear-tax-file" class="btn btn-secondary btn-sm">Hapus</button>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" id="btn-save-tax" class="btn btn-primary btn-sm">Simpan Perpanjangan</button>
+                <button type="button" id="btn-print-tax-form" class="btn btn-accent btn-sm">Cetak Formulir</button>
+                <button type="button" id="btn-cancel-tax" class="btn btn-secondary btn-sm">Batal</button>
+              </div>
+            </form>
+
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Status</th>
+                    <th>Sisa Hari</th>
+                    <th>No. Polisi</th>
+                    <th>Merk/Tipe</th>
+                    <th>Jenis Pajak</th>
+                    <th>Jatuh Tempo</th>
+                    <th>Pengguna</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tax-alerts-body">
+                  <tr><td colspan="8">Memuat data...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      <!-- TAB 4: DATA USER (M_User) -->
+      <div id="tab-users" class="tab-content hidden">
+        <div class="card">
+          <div class="section-header">
+            <h2 class="section-title">Pengelolaan Data User & Pegawai</h2>
+            <button type="button" id="btn-toggle-user-form" class="btn btn-accent btn-sm">+ Tambah User</button>
+          </div>
+
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID User</th>
+                  <th>Nama Lengkap</th>
+                  <th>Unit Kerja</th>
+                  <th>Username</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="users-body">
+                <tr><td colspan="7">Memuat data user...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: MASTER KENDARAAN (M_Kendaraan) -->
+      <div id="tab-vehicles" class="tab-content hidden">
+        <div class="card">
+          <div class="section-header">
+            <h2 class="section-title">Master Data Kendaraan Dinas</h2>
+            <div class="filter-row">
+              <select id="filter-peruntukan">
+                <option value="">Semua Peruntukan</option>
+                <option value="Operasional_Pool">Operasional Pool</option>
+                <option value="Jabatan">Jabatan</option>
+              </select>
+              <button type="button" id="btn-toggle-vehicle-form" class="btn btn-accent btn-sm">+ Tambah Kendaraan</button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nopol Merah</th>
+                  <th>Merk/Tipe</th>
+                  <th>Peruntukan</th>
+                  <th>Pengguna & Unit</th>
+                  <th>Pajak Tahunan</th>
+                  <th>Odometer</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="vehicles-body">
+                <tr><td colspan="9">Memuat data...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: MUTASI PENGGUNA (Log_Mutasi) -->
+      <div id="tab-mutations" class="tab-content hidden">
+        <div class="card">
+          <div class="section-header">
+            <h2 class="section-title">Mutasi Pengguna Kendaraan Dinas</h2>
+            <button type="button" id="btn-toggle-mutation-form" class="btn btn-accent btn-sm">+ Catat Mutasi</button>
+          </div>
+
+          <h3 class="panel-title">Riwayat Mutasi Pengguna</h3>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID Mutasi</th>
+                  <th>Tgl Efektif</th>
+                  <th>ID Kendaraan</th>
+                  <th>Pengguna Lama</th>
+                  <th>Pengguna Baru</th>
+                  <th>No. BAST</th>
+                  <th>Dokumentasi BAST</th>
+                  <th>Dicatat Oleh</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="mutations-body">
+                <tr><td colspan="9">Memuat riwayat mutasi...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: SERVIS KENDARAAN (Log_Servis) -->
+      <div id="tab-services" class="tab-content hidden">
+        <div class="card">
+          <div class="section-header">
+            <h2 class="section-title">Pengelolaan Data Perbaikan dan Servis Kendaraan</h2>
+            <button type="button" id="btn-toggle-service-form" class="btn btn-accent btn-sm">+ Catat Servis</button>
+          </div>
+
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID Servis</th>
+                  <th>Tgl Masuk</th>
+                  <th>Kendaraan</th>
+                  <th>Jenis & Bengkel</th>
+                  <th>Uraian Servis</th>
+                  <th>KM</th>
+                  <th>Biaya (Rp)</th>
+                  <th>Status</th>
+                  <th>Dokumentasi</th>
+                  <th>Dicatat Oleh</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="services-body">
+                <tr><td colspan="11">Memuat riwayat servis...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: PEMINJAMAN KENDARAAN (Log_Peminjaman) -->
+      <div id="tab-loans" class="tab-content hidden">
+        <div id="loan-alerts-card" class="card loan-alert-card hidden">
+          <div class="section-header" style="margin-bottom: 10px;">
+            <h3 class="section-title" style="font-size: 0.98rem;">Peringatan Pengembalian Peminjaman (Jatuh Tempo / Terlewat)</h3>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Status</th>
+                  <th>Sisa Waktu</th>
+                  <th>ID Peminjaman</th>
+                  <th>Peminjam &amp; Unit</th>
+                  <th>Kendaraan</th>
+                  <th>Tgl Pinjam &amp; Lama</th>
+                  <th>Batas Kembali</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="loan-alerts-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-header">
+            <h2 class="section-title">Pengelolaan Peminjaman Kendaraan Operasional</h2>
+            <div class="filter-row">
+              <a href="pinjam.html" target="_blank" class="btn btn-secondary btn-sm">Form Pegawai (Tanpa Login)</a>
+              <button type="button" id="btn-toggle-loan-form" class="btn btn-accent btn-sm">+ Ajukan Peminjaman</button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Peminjam & Unit</th>
+                  <th>Permintaan & Jadwal</th>
+                  <th>Kendaraan (Merk & Nopol)</th>
+                  <th>Keperluan / Tujuan</th>
+                  <th>Kondisi (Sebelum / Sesudah)</th>
+                  <th>Status</th>
+                  <th>Admin Pencatat</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="loans-body">
+                <tr><td colspan="9">Memuat data peminjaman...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 7: LAPORAN PIMPINAN -->
+      <div id="tab-reports" class="tab-content hidden">
+        <div class="card" style="margin-bottom: 18px;">
+          <div class="section-header">
+            <h2 class="section-title">Laporan Manajemen Kendaraan Dinas (Untuk Pimpinan)</h2>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="r-jenis-laporan">Jenis Laporan</label>
+              <select id="r-jenis-laporan">
+                <option value="rekap_eksekutif">Ringkasan Eksekutif (Semua Modul)</option>
+                <option value="kendaraan">Daftar Aset &amp; Kondisi Kendaraan Dinas</option>
+                <option value="servis">Laporan Servis &amp; Realisasi Biaya Pemeliharaan</option>
+                <option value="peminjaman">Laporan Peminjaman Kendaraan Operasional</option>
+                <option value="mutasi">Laporan Riwayat Mutasi Pengguna (BAST)</option>
+                <option value="pajak">Laporan Status &amp; Peringatan Masa Pajak (≤ 30 Hari)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="r-tgl-mulai">Tanggal Mulai <small>(untuk laporan berkala)</small></label>
+              <input type="date" id="r-tgl-mulai" />
+            </div>
+            <div class="form-group">
+              <label for="r-tgl-akhir">Tanggal Akhir <small>(untuk laporan berkala)</small></label>
+              <input type="date" id="r-tgl-akhir" />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" id="btn-generate-report" class="btn btn-primary btn-sm">Tampilkan Laporan</button>
+            <button type="button" id="btn-print-report" class="btn btn-accent btn-sm">Cetak / Simpan PDF</button>
+            <button type="button" id="btn-export-report-csv" class="btn btn-secondary btn-sm">Export Excel (.csv)</button>
+          </div>
+        </div>
+
+        <div id="report-preview-area" class="card">
+          <p style="color: var(--muted);">Pilih jenis laporan dan periode, lalu klik <strong>Tampilkan Laporan</strong>.</p>
+        </div>
+      </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- MODAL 1: DATA USER -->
+  <div id="modal-user" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div id="user-form-title" class="panel-title">Tambah User Baru</div>
+        <button type="button" class="modal-close" data-close-modal="modal-user">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="user-form" class="panel-form">
+          <input type="hidden" id="u-id-user" />
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="u-nip">NIP / NIK</label>
+              <input type="text" id="u-nip" placeholder="Opsional" />
+            </div>
+            <div class="form-group">
+              <label for="u-nama">Nama Lengkap</label>
+              <input type="text" id="u-nama" required />
+            </div>
+            <div class="form-group">
+              <label for="u-unit">Unit Kerja</label>
+              <input type="text" id="u-unit" placeholder="Contoh: Bagian Keuangan dan Umum" required />
+            </div>
+            <div class="form-group">
+              <label for="u-email">Email</label>
+              <input type="email" id="u-email" />
+            </div>
+            <div class="form-group">
+              <label for="u-hp">No. HP / WhatsApp</label>
+              <input type="text" id="u-hp" />
+            </div>
+            <div class="form-group">
+              <label for="u-username">Username</label>
+              <input type="text" id="u-username" required />
+            </div>
+            <div class="form-group">
+              <label for="u-password">Password <small>(kosongkan jika tidak diubah saat edit)</small></label>
+              <input type="password" id="u-password" />
+            </div>
+            <div class="form-group">
+              <label for="u-role">Role</label>
+              <select id="u-role" required>
+                <option value="Pegawai">Pegawai</option>
+                <option value="Approver">Approver</option>
+                <option value="Admin">Admin</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="u-status">Status Aktif</label>
+              <select id="u-status" required>
+                <option value="true">Aktif (TRUE)</option>
+                <option value="false">Nonaktif (FALSE)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="btn-save-user" class="btn btn-primary btn-sm">Simpan User</button>
+            <button type="button" id="btn-cancel-user" class="btn btn-secondary btn-sm">Batal</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: MASTER KENDARAAN -->
+  <div id="modal-vehicle" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div id="vehicle-form-title" class="panel-title">Tambah Kendaraan Baru</div>
+        <button type="button" class="modal-close" data-close-modal="modal-vehicle">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="vehicle-form" class="panel-form">
+          <input type="hidden" id="v-id-kendaraan" />
+
+          <div class="form-section-label">Identitas Kendaraan</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="v-peruntukan">Peruntukan</label>
+              <select id="v-peruntukan" required>
+                <option value="Operasional_Pool">Operasional_Pool</option>
+                <option value="Jabatan">Jabatan</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="v-jenis">Jenis Kendaraan</label>
+              <select id="v-jenis" required>
+                <option value="Roda_4">Roda 4</option>
+                <option value="Roda_2">Roda 2</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="v-merk">Merk/Tipe</label>
+              <input type="text" id="v-merk" placeholder="Contoh: Toyota Innova Zenix" required />
+            </div>
+            <div class="form-group">
+              <label for="v-tahun">Tahun Perolehan</label>
+              <input type="number" id="v-tahun" min="1990" max="2030" placeholder="2024" />
+            </div>
+            <div class="form-group">
+              <label for="v-nopol-merah">Nopol Merah</label>
+              <input type="text" id="v-nopol-merah" placeholder="B 1234 PQ" />
+            </div>
+            <div class="form-group">
+              <label for="v-nopol-khusus">Nopol Khusus</label>
+              <input type="text" id="v-nopol-khusus" placeholder="Opsional" />
+            </div>
+            <div class="form-group">
+              <label for="v-no-rangka">No. Rangka</label>
+              <input type="text" id="v-no-rangka" />
+            </div>
+            <div class="form-group">
+              <label for="v-no-mesin">No. Mesin</label>
+              <input type="text" id="v-no-mesin" />
+            </div>
+          </div>
+
+          <div class="form-section-label">Masa Pajak &amp; Odometer</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="v-pajak-tahunan">Tgl Pajak Tahunan</label>
+              <input type="date" id="v-pajak-tahunan" />
+            </div>
+            <div class="form-group">
+              <label for="v-stnk-5thn">Tgl STNK 5 Tahunan</label>
+              <input type="date" id="v-stnk-5thn" />
+            </div>
+            <div class="form-group">
+              <label for="v-odometer">Odometer Terakhir (KM)</label>
+              <input type="number" id="v-odometer" min="0" value="0" />
+            </div>
+          </div>
+
+          <div class="form-section-label">Penempatan &amp; Status Unit</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="v-user-pengguna">Pengguna/Pemegang (M_User)</label>
+              <select id="v-user-pengguna">
+                <option value="">-- Pilih Pegawai/Pool --</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="v-status">Status Unit</label>
+              <select id="v-status" required>
+                <option value="Tersedia">Tersedia</option>
+                <option value="Dipinjam">Dipinjam</option>
+                <option value="Servis">Servis</option>
+                <option value="Rusak_Berat">Rusak_Berat</option>
+                <option value="Dihapus">Dihapus</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="v-keterangan">Keterangan</label>
+              <input type="text" id="v-keterangan" />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="btn-save-vehicle" class="btn btn-primary btn-sm">Simpan Kendaraan</button>
+            <button type="button" id="btn-cancel-vehicle" class="btn btn-secondary btn-sm">Batal</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: MUTASI PENGGUNA -->
+  <div id="modal-mutation" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="panel-title">Catat Berita Acara Serah Terima (Mutasi)</div>
+        <button type="button" class="modal-close" data-close-modal="modal-mutation">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="mutation-form" class="panel-form">
+          <div class="form-section-label">Detail Mutasi &amp; BAST</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="m-jenis-mutasi">Jenis Mutasi</label>
+              <select id="m-jenis-mutasi" required>
+                <option value="Mutasi_Pegawai">Serah Terima ke Pegawai Baru</option>
+                <option value="Kembali_Pool">Kembalikan ke Pool / Operasional</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="m-kendaraan">Pilih Kendaraan</label>
+              <select id="m-kendaraan" required>
+                <option value="">-- Pilih Kendaraan --</option>
+              </select>
+            </div>
+            <div class="form-group" id="wrap-m-user-baru">
+              <label for="m-user-baru">Pegawai Penerima Baru (M_User)</label>
+              <select id="m-user-baru" required>
+                <option value="">-- Pilih Pegawai Baru --</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="m-peruntukan">Peruntukan Baru</label>
+              <select id="m-peruntukan" required>
+                <option value="Jabatan">Jabatan</option>
+                <option value="Operasional_Pool">Operasional_Pool</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="m-status">Status Unit Baru</label>
+              <select id="m-status" required>
+                <option value="Dipinjam">Dipinjam</option>
+                <option value="Tersedia">Tersedia</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="m-tgl-efektif">Tanggal Efektif</label>
+              <input type="date" id="m-tgl-efektif" required />
+            </div>
+            <div class="form-group">
+              <label for="m-no-bast">Nomor BAST</label>
+              <input type="text" id="m-no-bast" placeholder="Contoh: BAST/012/Setditjen/XI/2026" required />
+            </div>
+            <div class="form-group">
+              <label for="m-keterangan">Keterangan</label>
+              <input type="text" id="m-keterangan" placeholder="Alasan mutasi / pengembalian ke pool" />
+            </div>
+          </div>
+
+          <div class="form-section-label">Upload Dokumen BAST (JPG, Maksimal 3 Halaman)</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="m-bast-file-1">Dokumen BAST — Halaman 1 (JPG)</label>
+              <input type="file" id="m-bast-file-1" accept=".jpg,.jpeg,image/jpeg" />
+            </div>
+            <div class="form-group">
+              <label for="m-bast-file-2">Dokumen BAST — Halaman 2 (JPG)</label>
+              <input type="file" id="m-bast-file-2" accept=".jpg,.jpeg,image/jpeg" />
+            </div>
+            <div class="form-group">
+              <label for="m-bast-file-3">Dokumen BAST — Halaman 3 (JPG)</label>
+              <input type="file" id="m-bast-file-3" accept=".jpg,.jpeg,image/jpeg" />
+            </div>
+          </div>
+
+          <div id="m-bast-previews" class="bast-preview-grid">
+            <div id="m-bast-preview-wrap-1" class="bast-preview-wrap hidden">
+              <img id="m-bast-preview-img-1" alt="Preview BAST Halaman 1" />
+              <div class="bast-preview-meta">
+                <strong>Halaman 1</strong>
+                <div id="m-bast-size-info-1"></div>
+                <button type="button" id="btn-clear-bast-1" class="btn btn-secondary btn-sm">Hapus</button>
+              </div>
+            </div>
+            <div id="m-bast-preview-wrap-2" class="bast-preview-wrap hidden">
+              <img id="m-bast-preview-img-2" alt="Preview BAST Halaman 2" />
+              <div class="bast-preview-meta">
+                <strong>Halaman 2</strong>
+                <div id="m-bast-size-info-2"></div>
+                <button type="button" id="btn-clear-bast-2" class="btn btn-secondary btn-sm">Hapus</button>
+              </div>
+            </div>
+            <div id="m-bast-preview-wrap-3" class="bast-preview-wrap hidden">
+              <img id="m-bast-preview-img-3" alt="Preview BAST Halaman 3" />
+              <div class="bast-preview-meta">
+                <strong>Halaman 3</strong>
+                <div id="m-bast-size-info-3"></div>
+                <button type="button" id="btn-clear-bast-3" class="btn btn-secondary btn-sm">Hapus</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="m-pool-info" class="alert-success hidden">
+            Kendaraan akan dikembalikan ke Pool: peruntukan menjadi <strong>Operasional_Pool</strong>, pemegang dikosongkan, dan status unit menjadi <strong>Tersedia</strong>.
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="btn-save-mutation" class="btn btn-primary btn-sm">Proses Mutasi</button>
+            <button type="button" id="btn-cancel-mutation" class="btn btn-secondary btn-sm">Batal</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: SERVIS KENDARAAN -->
+  <div id="modal-service" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div id="service-form-title" class="panel-title">Catat Servis Kendaraan</div>
+        <button type="button" class="modal-close" data-close-modal="modal-service">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="service-form" class="panel-form">
+          <input type="hidden" id="s-id-servis" />
+          <div class="form-section-label">Informasi Servis &amp; Bengkel</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="s-kendaraan">Pilih Kendaraan</label>
+              <select id="s-kendaraan" required>
+                <option value="">-- Pilih Kendaraan --</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="s-jenis">Jenis Servis</label>
+              <select id="s-jenis" required>
+                <option value="Berkala">Berkala</option>
+                <option value="Perbaikan">Perbaikan</option>
+                <option value="Darurat">Darurat</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="s-km">Odometer / KM Saat Servis <small>(opsional saat masuk)</small></label>
+              <input type="number" id="s-km" min="0" placeholder="Contoh: 45200" />
+            </div>
+            <div class="form-group">
+              <label for="s-bengkel">Nama Bengkel <small>(opsional saat masuk)</small></label>
+              <input type="text" id="s-bengkel" placeholder="Contoh: Auto2000 Cipete" />
+            </div>
+            <div class="form-group">
+              <label for="s-tgl-masuk">Tanggal Masuk</label>
+              <input type="date" id="s-tgl-masuk" required />
+            </div>
+            <div class="form-group">
+              <label for="s-tgl-selesai">Tanggal Selesai <small>(isi jika sudah selesai)</small></label>
+              <input type="date" id="s-tgl-selesai" />
+            </div>
+            <div class="form-group">
+              <label for="s-uraian">Uraian Servis</label>
+              <input type="text" id="s-uraian" placeholder="Contoh: Ganti oli mesin & filter" required />
+            </div>
+            <div class="form-group">
+              <label for="s-part">Nama Part / Suku Cadang <small>(opsional)</small></label>
+              <input type="text" id="s-part" placeholder="Opsional" />
+            </div>
+            <div class="form-group">
+              <label for="s-biaya">Biaya Servis (Rp) <small>(opsional saat masuk)</small></label>
+              <input type="number" id="s-biaya" min="0" value="0" />
+            </div>
+            <div class="form-group">
+              <label for="s-status">Status Servis</label>
+              <select id="s-status" required>
+                <option value="Proses">Proses (Unit di Bengkel)</option>
+                <option value="Selesai">Selesai</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="s-keterangan">Keterangan</label>
+              <input type="text" id="s-keterangan" />
+            </div>
+          </div>
+
+          <div class="form-section-label">Dokumentasi &amp; Bukti Servis (JPG, Opsional)</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="s-file-nota-1">Bukti Nota Servis/Bukti Serah Terima — 1 (JPG) <small>(opsional)</small></label>
+              <input type="file" id="s-file-nota-1" accept=".jpg,.jpeg,image/jpeg" />
+            </div>
+            <div class="form-group">
+              <label for="s-file-nota-2">Bukti Nota Servis/Bukti Serah Terima — 2 (JPG) <small>(opsional)</small></label>
+              <input type="file" id="s-file-nota-2" accept=".jpg,.jpeg,image/jpeg" />
+            </div>
+            <div class="form-group">
+              <label for="s-file-nota-3">Bukti Nota Servis/Bukti Serah Terima — 3 (JPG) <small>(opsional)</small></label>
+              <input type="file" id="s-file-nota-3" accept=".jpg,.jpeg,image/jpeg" />
+            </div>
+            <div class="form-group">
+              <label for="s-file-awal">Foto Kondisi Awal (JPG) <small>(opsional)</small></label>
+              <input type="file" id="s-file-awal" accept=".jpg,.jpeg,image/jpeg" />
+            </div>
+            <div class="form-group">
+              <label for="s-file-proses">Foto Saat Proses Perbaikan (JPG) <small>(opsional)</small></label>
+              <input type="file" id="s-file-proses" accept=".jpg,.jpeg,image/jpeg" />
+            </div>
+            <div class="form-group">
+              <label for="s-file-selesai">Foto Setelah Selesai Perbaikan (JPG) <small>(opsional)</small></label>
+              <input type="file" id="s-file-selesai" accept=".jpg,.jpeg,image/jpeg" />
+            </div>
+          </div>
+
+          <div id="s-previews" class="bast-preview-grid">
+            <div id="s-preview-wrap-nota-1" class="bast-preview-wrap hidden">
+              <img id="s-preview-img-nota-1" alt="Preview Bukti Nota/Serah Terima 1" />
+              <div class="bast-preview-meta">
+                <strong>Nota / Serah Terima 1</strong>
+                <div id="s-size-info-nota-1"></div>
+                <button type="button" id="btn-clear-s-nota-1" class="btn btn-secondary btn-sm">Hapus</button>
+              </div>
+            </div>
+            <div id="s-preview-wrap-nota-2" class="bast-preview-wrap hidden">
+              <img id="s-preview-img-nota-2" alt="Preview Bukti Nota/Serah Terima 2" />
+              <div class="bast-preview-meta">
+                <strong>Nota / Serah Terima 2</strong>
+                <div id="s-size-info-nota-2"></div>
+                <button type="button" id="btn-clear-s-nota-2" class="btn btn-secondary btn-sm">Hapus</button>
+              </div>
+            </div>
+            <div id="s-preview-wrap-nota-3" class="bast-preview-wrap hidden">
+              <img id="s-preview-img-nota-3" alt="Preview Bukti Nota/Serah Terima 3" />
+              <div class="bast-preview-meta">
+                <strong>Nota / Serah Terima 3</strong>
+                <div id="s-size-info-nota-3"></div>
+                <button type="button" id="btn-clear-s-nota-3" class="btn btn-secondary btn-sm">Hapus</button>
+              </div>
+            </div>
+            <div id="s-preview-wrap-awal" class="bast-preview-wrap hidden">
+              <img id="s-preview-img-awal" alt="Preview Kondisi Awal" />
+              <div class="bast-preview-meta">
+                <strong>Kondisi Awal</strong>
+                <div id="s-size-info-awal"></div>
+                <button type="button" id="btn-clear-s-awal" class="btn btn-secondary btn-sm">Hapus</button>
+              </div>
+            </div>
+            <div id="s-preview-wrap-proses" class="bast-preview-wrap hidden">
+              <img id="s-preview-img-proses" alt="Preview Proses Perbaikan" />
+              <div class="bast-preview-meta">
+                <strong>Proses Perbaikan</strong>
+                <div id="s-size-info-proses"></div>
+                <button type="button" id="btn-clear-s-proses" class="btn btn-secondary btn-sm">Hapus</button>
+              </div>
+            </div>
+            <div id="s-preview-wrap-selesai" class="bast-preview-wrap hidden">
+              <img id="s-preview-img-selesai" alt="Preview Setelah Selesai" />
+              <div class="bast-preview-meta">
+                <strong>Setelah Selesai</strong>
+                <div id="s-size-info-selesai"></div>
+                <button type="button" id="btn-clear-s-selesai" class="btn btn-secondary btn-sm">Hapus</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="btn-save-service" class="btn btn-primary btn-sm">Simpan Data Servis</button>
+            <button type="button" id="btn-cancel-service" class="btn btn-secondary btn-sm">Batal</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: PEMINJAMAN KENDARAAN -->
+  <div id="modal-loan" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="panel-title">Form Peminjaman Kendaraan (Khusus Unit Operasional Pool)</div>
+        <button type="button" class="modal-close" data-close-modal="modal-loan">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="loan-form" class="panel-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="l-kendaraan">Pilih Kendaraan Pool</label>
+              <select id="l-kendaraan" required>
+                <option value="">-- Pilih Kendaraan Pool --</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="l-pengemudi">Nama Pengemudi</label>
+              <input type="text" id="l-pengemudi" placeholder="Nama driver / pengemudi" required />
+            </div>
+            <div class="form-group">
+              <label for="l-tgl-pinjam">Tanggal & Jam Pinjam</label>
+              <input type="datetime-local" id="l-tgl-pinjam" required />
+            </div>
+            <div class="form-group">
+              <label for="l-tgl-kembali">Rencana Tanggal & Jam Kembali</label>
+              <input type="datetime-local" id="l-tgl-kembali" required />
+            </div>
+            <div class="form-group">
+              <label for="l-tujuan">Tujuan / Lokasi</label>
+              <input type="text" id="l-tujuan" placeholder="Contoh: Kemendikdasmen Senayan" required />
+            </div>
+            <div class="form-group">
+              <label for="l-keperluan">Keperluan Dinas</label>
+              <input type="text" id="l-keperluan" placeholder="Contoh: Rapat Koordinasi" required />
+            </div>
+            <div class="form-group">
+              <label for="l-km-awal">KM Awal <small>(opsional)</small></label>
+              <input type="number" id="l-km-awal" min="0" />
+            </div>
+            <div class="form-group">
+              <label for="l-keterangan">Keterangan</label>
+              <input type="text" id="l-keterangan" />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="btn-save-loan" class="btn btn-primary btn-sm">Ajukan Peminjaman</button>
+            <button type="button" id="btn-cancel-loan" class="btn btn-secondary btn-sm">Batal</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5B: PROSES ADMIN PEMINJAMAN KENDARAAN -->
+  <div id="modal-loan-admin" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div id="loan-admin-title" class="panel-title">Proses Peminjaman Kendaraan</div>
+        <button type="button" class="modal-close" data-close-modal="modal-loan-admin">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="loan-admin-form" class="panel-form">
+          <input type="hidden" id="la-id-peminjaman" />
+          <input type="hidden" id="la-mode" />
+
+          <div id="la-info-summary" class="alert-success" style="margin-top: 0; margin-bottom: 14px;"></div>
+
+          <div class="form-grid">
+            <div class="form-group" id="wrap-la-kendaraan">
+              <label for="la-kendaraan">Merk / Type Kendaraan <small>(Status Tersedia)</small></label>
+              <select id="la-kendaraan">
+                <option value="">-- Pilih Merk / Type Kendaraan --</option>
+              </select>
+            </div>
+            <div class="form-group" id="wrap-la-nopol">
+              <label for="la-nopol">Nopol</label>
+              <input type="text" id="la-nopol" readonly placeholder="Otomatis terisi" />
+            </div>
+            <div class="form-group" id="wrap-la-kondisi-sebelum">
+              <label for="la-kondisi-sebelum">Kondisi Sebelum</label>
+              <input type="text" id="la-kondisi-sebelum" placeholder="Contoh: Baik, BBM penuh, bodi mulus" />
+            </div>
+            <div class="form-group" id="wrap-la-status">
+              <label for="la-status">Tindakan / Status</label>
+              <select id="la-status">
+                <option value="Sedang_Dipakai">Serahkan Unit (Sedang_Dipakai)</option>
+                <option value="Disetujui">Setujui Jadwal (Disetujui)</option>
+              </select>
+            </div>
+            <div class="form-group" id="wrap-la-tambahan-waktu">
+              <label for="la-tambahan-waktu">Tambahan Waktu <small>(perpanjangan)</small></label>
+              <input type="date" id="la-tambahan-waktu" />
+            </div>
+            <div class="form-group" id="wrap-la-tgl-kembali">
+              <label for="la-tgl-kembali">Tanggal Kembali</label>
+              <input type="date" id="la-tgl-kembali" />
+            </div>
+            <div class="form-group" id="wrap-la-kondisi-sesudah">
+              <label for="la-kondisi-sesudah">Kondisi Sesudah</label>
+              <input type="text" id="la-kondisi-sesudah" placeholder="Contoh: Baik, tidak ada lecet" />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="btn-save-loan-admin" class="btn btn-primary btn-sm">Simpan</button>
+            <button type="button" id="btn-cancel-loan-admin" class="btn btn-secondary btn-sm">Batal</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL VIEWER GAMBAR BAST -->
+  <div id="modal-bast-viewer" class="modal-overlay hidden">
+    <div class="modal-box modal-box-viewer">
+      <div class="modal-header">
+        <div id="bast-viewer-title" class="panel-title">Dokumentasi BAST</div>
+        <button type="button" class="modal-close" data-close-modal="modal-bast-viewer">&times;</button>
+      </div>
+      <div class="modal-body bast-viewer-body">
+        <img id="bast-viewer-img" alt="Dokumen BAST" />
+        <div class="bast-viewer-actions">
+          <a id="bast-viewer-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Buka di Tab Baru</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js?v=20261204-1"></script>
+</body>
+</html>

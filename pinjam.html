@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pengajuan Peminjaman Kendaraan Dinas — si-Kendis</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* Mobile-first layout untuk form pengajuan peminjaman tanpa login */
+    .public-loan-wrapper {
+      min-height: 100vh;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      background: linear-gradient(160deg, var(--primary) 0%, #0f172a 100%);
+    }
+
+    .public-loan-card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 20px 18px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      border-top: 5px solid var(--accent);
+      margin-top: 8px;
+      margin-bottom: 24px;
+    }
+
+    .public-loan-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .public-loan-header .brand-logo {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .public-loan-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.3;
+    }
+
+    .public-loan-subtitle {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .public-form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .public-form-stack .form-group {
+      margin-bottom: 0;
+    }
+
+    .public-form-stack input,
+    .public-form-stack select,
+    .public-form-stack textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 16px;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .public-form-stack textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .public-form-stack input:focus,
+    .public-form-stack select:focus,
+    .public-form-stack textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .public-row-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .btn-submit-public {
+      width: 100%;
+      min-height: 48px;
+      font-size: 1rem;
+      margin-top: 4px;
+    }
+
+    .public-success-box {
+      text-align: center;
+      padding: 16px 8px;
+    }
+
+    .public-success-box h3 {
+      color: #166534;
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    .public-success-id {
+      display: inline-block;
+      margin: 8px 0 14px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    @media (min-width: 540px) {
+      .public-loan-wrapper {
+        padding: 28px 20px;
+      }
+
+      .public-loan-card {
+        padding: 28px 26px;
+      }
+
+      .public-row-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="public-loan-wrapper">
+    <div class="public-loan-card">
+      <div class="public-loan-header">
+        <img src="tut-wuri-handayani.svg" alt="Logo Tut Wuri Handayani" class="brand-logo" />
+        <div>
+          <div class="public-loan-title">Pengajuan Peminjaman Kendaraan Dinas</div>
+          <div class="public-loan-subtitle">Layanan Peminjaman Harian Kendaraan Operasional — si-Kendis</div>
+        </div>
+      </div>
+
+      <div id="public-loan-error" class="alert-error hidden" style="margin-bottom: 14px;"></div>
+
+      <form id="public-loan-form" class="public-form-stack">
+        <div class="form-group">
+          <label for="p-nama">Nama Peminjam</label>
+          <input type="text" id="p-nama" placeholder="Masukkan nama lengkap" required />
+        </div>
+
+        <div class="form-group">
+          <label for="p-unit">Unit Kerja</label>
+          <input type="text" id="p-unit" placeholder="Contoh: Bagian Keuangan dan Umum" required />
+        </div>
+
+        <div class="form-group">
+          <label for="p-keperluan">Keperluan / Tujuan Pemakaian</label>
+          <textarea id="p-keperluan" placeholder="Contoh: Rapat koordinasi di Kemendikdasmen Senayan" required></textarea>
+        </div>
+
+        <div class="public-row-2">
+          <div class="form-group">
+            <label for="p-jenis">Jenis Kendaraan</label>
+            <select id="p-jenis" required>
+              <option value="Roda_4">Roda 4</option>
+              <option value="Roda_2">Roda 2</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="p-tgl-pinjam">Tanggal Peminjaman</label>
+            <input type="date" id="p-tgl-pinjam" required />
+          </div>
+        </div>
+
+        <div class="public-row-2">
+          <div class="form-group">
+            <label for="p-penumpang">Jumlah Penumpang</label>
+            <input type="number" id="p-penumpang" min="1" max="20" value="1" required />
+          </div>
+
+          <div class="form-group">
+            <label for="p-lama">Lama Peminjaman</label>
+            <input type="text" id="p-lama" placeholder="Contoh: 1 Hari / 4 Jam" required />
+          </div>
+        </div>
+
+        <button type="submit" id="btn-submit-public-loan" class="btn btn-primary btn-submit-public">
+          Kirim Pengajuan Peminjaman
+        </button>
+      </form>
+
+      <div id="public-loan-success" class="public-success-box hidden">
+        <h3>Pengajuan Peminjaman Terkirim</h3>
+        <p>Permohonan Anda telah masuk ke sistem dan menunggu konfirmasi Admin.</p>
+        <div id="public-loan-id" class="public-success-id">-</div>
+        <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 16px;">
+          Admin akan menentukan unit kendaraan dan mencatat serah terima kunci.
+        </p>
+        <button type="button" id="btn-new-public-loan" class="btn btn-accent">Ajukan Peminjaman Baru</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script>
+    const publicForm = document.getElementById('public-loan-form');
+    const publicError = document.getElementById('public-loan-error');
+    const publicSuccess = document.getElementById('public-loan-success');
+    const publicLoanId = document.getElementById('public-loan-id');
+    const btnSubmit = document.getElementById('btn-submit-public-loan');
+    const btnNew = document.getElementById('btn-new-public-loan');
+    const tglInput = document.getElementById('p-tgl-pinjam');
+
+    if (tglInput) {
+      tglInput.value = new Date().toISOString().slice(0, 10);
+    }
+
+    if (btnNew) {
+      btnNew.addEventListener('click', () => {
+        publicForm.reset();
+        if (tglInput) tglInput.value = new Date().toISOString().slice(0, 10);
+        publicSuccess.classList.add('hidden');
+        publicForm.classList.remove('hidden');
+        publicError.classList.add('hidden');
+      });
+    }
+
+    if (publicForm) {
+      publicForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        publicError.classList.add('hidden');
+        btnSubmit.disabled = true;
+        btnSubmit.textContent = 'Mengirim Pengajuan...';
+
+        const payload = {
+          nama_peminjam: document.getElementById('p-nama').value.trim(),
+          unit_kerja: document.getElementById('p-unit').value.trim(),
+          keperluan: document.getElementById('p-keperluan').value.trim(),
+          req_jenis_kendaraan: document.getElementById('p-jenis').value,
+          tgl_pinjam: document.getElementById('p-tgl-pinjam').value,
+          jumlah_penumpang: Number(document.getElementById('p-penumpang').value || 1),
+          lama_peminjaman: document.getElementById('p-lama').value.trim()
+        };
+
+        try {
+          const res = await Api.createPublicLoan(payload);
+          publicLoanId.textContent = 'ID Pengajuan: ' + ((res && res.ID_Peminjaman) || '-');
+          publicForm.classList.add('hidden');
+          publicSuccess.classList.remove('hidden');
+        } catch (err) {
+          publicError.textContent = err.message || 'Gagal mengirim pengajuan peminjaman.';
+          publicError.classList.remove('hidden');
+        } finally {
+          btnSubmit.disabled = false;
+          btnSubmit.textContent = 'Kirim Pengajuan Peminjaman';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
