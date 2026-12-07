@@ -1055,9 +1055,101 @@
               <label for="la-tgl-kembali">Tanggal Kembali</label>
               <input type="date" id="la-tgl-kembali" />
             </div>
+            <div class="form-group" id="wrap-la-km-akhir">
+              <label for="la-km-akhir">Odometer / KM Terakhir</label>
+              <input type="number" id="la-km-akhir" min="0" placeholder="Contoh: 45800" />
+            </div>
             <div class="form-group" id="wrap-la-kondisi-sesudah">
               <label for="la-kondisi-sesudah">Kondisi Sesudah</label>
               <input type="text" id="la-kondisi-sesudah" placeholder="Contoh: Baik, tidak ada lecet" />
+            </div>
+          </div>
+
+          <div id="wrap-la-foto-sebelum" class="hidden">
+            <div class="form-section-label">Foto Kondisi Sebelum (Maksimal 3 Gambar, Opsional)</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="la-file-sebelum-1">Foto Sebelum — 1 (JPG)</label>
+                <input type="file" id="la-file-sebelum-1" accept=".jpg,.jpeg,image/jpeg" />
+              </div>
+              <div class="form-group">
+                <label for="la-file-sebelum-2">Foto Sebelum — 2 (JPG)</label>
+                <input type="file" id="la-file-sebelum-2" accept=".jpg,.jpeg,image/jpeg" />
+              </div>
+              <div class="form-group">
+                <label for="la-file-sebelum-3">Foto Sebelum — 3 (JPG)</label>
+                <input type="file" id="la-file-sebelum-3" accept=".jpg,.jpeg,image/jpeg" />
+              </div>
+            </div>
+            <div class="bast-preview-grid">
+              <div id="la-preview-wrap-sebelum-1" class="bast-preview-wrap hidden">
+                <img id="la-preview-img-sebelum-1" alt="Foto Sebelum 1" />
+                <div class="bast-preview-meta">
+                  <strong>Sebelum 1</strong>
+                  <div id="la-size-info-sebelum-1"></div>
+                  <button type="button" id="btn-clear-la-sebelum-1" class="btn btn-secondary btn-sm">Hapus</button>
+                </div>
+              </div>
+              <div id="la-preview-wrap-sebelum-2" class="bast-preview-wrap hidden">
+                <img id="la-preview-img-sebelum-2" alt="Foto Sebelum 2" />
+                <div class="bast-preview-meta">
+                  <strong>Sebelum 2</strong>
+                  <div id="la-size-info-sebelum-2"></div>
+                  <button type="button" id="btn-clear-la-sebelum-2" class="btn btn-secondary btn-sm">Hapus</button>
+                </div>
+              </div>
+              <div id="la-preview-wrap-sebelum-3" class="bast-preview-wrap hidden">
+                <img id="la-preview-img-sebelum-3" alt="Foto Sebelum 3" />
+                <div class="bast-preview-meta">
+                  <strong>Sebelum 3</strong>
+                  <div id="la-size-info-sebelum-3"></div>
+                  <button type="button" id="btn-clear-la-sebelum-3" class="btn btn-secondary btn-sm">Hapus</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="wrap-la-foto-sesudah" class="hidden">
+            <div class="form-section-label">Foto Kondisi Sesudah (Maksimal 3 Gambar, Opsional)</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="la-file-sesudah-1">Foto Sesudah — 1 (JPG)</label>
+                <input type="file" id="la-file-sesudah-1" accept=".jpg,.jpeg,image/jpeg" />
+              </div>
+              <div class="form-group">
+                <label for="la-file-sesudah-2">Foto Sesudah — 2 (JPG)</label>
+                <input type="file" id="la-file-sesudah-2" accept=".jpg,.jpeg,image/jpeg" />
+              </div>
+              <div class="form-group">
+                <label for="la-file-sesudah-3">Foto Sesudah — 3 (JPG)</label>
+                <input type="file" id="la-file-sesudah-3" accept=".jpg,.jpeg,image/jpeg" />
+              </div>
+            </div>
+            <div class="bast-preview-grid">
+              <div id="la-preview-wrap-sesudah-1" class="bast-preview-wrap hidden">
+                <img id="la-preview-img-sesudah-1" alt="Foto Sesudah 1" />
+                <div class="bast-preview-meta">
+                  <strong>Sesudah 1</strong>
+                  <div id="la-size-info-sesudah-1"></div>
+                  <button type="button" id="btn-clear-la-sesudah-1" class="btn btn-secondary btn-sm">Hapus</button>
+                </div>
+              </div>
+              <div id="la-preview-wrap-sesudah-2" class="bast-preview-wrap hidden">
+                <img id="la-preview-img-sesudah-2" alt="Foto Sesudah 2" />
+                <div class="bast-preview-meta">
+                  <strong>Sesudah 2</strong>
+                  <div id="la-size-info-sesudah-2"></div>
+                  <button type="button" id="btn-clear-la-sesudah-2" class="btn btn-secondary btn-sm">Hapus</button>
+                </div>
+              </div>
+              <div id="la-preview-wrap-sesudah-3" class="bast-preview-wrap hidden">
+                <img id="la-preview-img-sesudah-3" alt="Foto Sesudah 3" />
+                <div class="bast-preview-meta">
+                  <strong>Sesudah 3</strong>
+                  <div id="la-size-info-sesudah-3"></div>
+                  <button type="button" id="btn-clear-la-sesudah-3" class="btn btn-secondary btn-sm">Hapus</button>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -1087,6 +1179,6 @@
   </div>
 
   <script src="js/api.js"></script>
-  <script src="js/app.js?v=20261204-1"></script>
+  <script src="js/app.js?v=20261207-1"></script>
 </body>
 </html>
