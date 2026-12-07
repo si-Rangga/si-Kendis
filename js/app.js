@@ -54,6 +54,7 @@ let cacheTaxAlerts = [];
 const compressedBastFiles = { 1: null, 2: null, 3: null };
 let compressedTaxFile = null;
 const compressedServiceFiles = { nota1: null, nota2: null, nota3: null, awal: null, proses: null, selesai: null };
+const compressedLoanFiles = { sebelum1: null, sebelum2: null, sebelum3: null, sesudah1: null, sesudah2: null, sesudah3: null };
 const BAST_GDRIVE_FOLDER_ID = '1ogYN1ccmUCIvZRfvCYjLWPBhfesKH_fF';
 
 function showNotice(type, msg) {
@@ -948,9 +949,9 @@ function compressImageToJpg(file, maxDimension = 1280, initialQuality = 0.75) {
         return;
       }
 
-      const isJpg = /image\/jpe?g/i.test(file.type) || /\.(jpe?g)$/i.test(file.name);
-      if (!isJpg) {
-        alert(`Format file Dokumen BAST Halaman ${page} harus berupa gambar JPG / JPEG.`);
+      const isImg = /^image\//i.test(file.type) || /\.(jpe?g|png|webp)$/i.test(file.name);
+      if (!isImg) {
+        alert(`Format file Dokumen BAST Halaman ${page} harus berupa gambar (JPG/PNG).`);
         clearBastSlot(page);
         return;
       }
@@ -1329,9 +1330,9 @@ function bindImageUploadSlot({ fileInputId, previewWrapId, previewImgId, sizeInf
         return;
       }
 
-      const isJpg = /image\/jpe?g/i.test(file.type) || /\.(jpe?g)$/i.test(file.name);
-      if (!isJpg) {
-        alert(`Format file ${label} harus berupa gambar JPG / JPEG.`);
+      const isImg = /^image\//i.test(file.type) || /\.(jpe?g|png|webp)$/i.test(file.name);
+      if (!isImg) {
+        alert(`Format file ${label} harus berupa gambar (JPG/PNG).`);
         clear();
         return;
       }
@@ -1743,6 +1744,30 @@ function renderLoansTable(loans) {
       }
       aksiHtml += ` <button type="button" class="btn btn-secondary btn-sm" onclick="printLoanForm('${l.ID_Peminjaman}')">Cetak</button>`;
 
+      const fotoSebelumUrls = parseMultiImageUrls([l.Foto_Sebelum_URL], 3);
+      const fotoSesudahUrls = parseMultiImageUrls([l.Foto_Sesudah_URL], 3);
+      const loanThumbs = [
+        ...fotoSebelumUrls.map((u, idx) => [`Sblm ${idx + 1}`, u]),
+        ...fotoSesudahUrls.map((u, idx) => [`Ssdh ${idx + 1}`, u])
+      ];
+      const loanThumbsHtml = loanThumbs.length
+        ? `<div class="bast-thumb-list" style="margin-top:4px;">${loanThumbs
+            .map(([lbl, origUrl]) => {
+              const dispUrl = toDisplayImageUrl(origUrl);
+              const safeDisp = dispUrl.replace(/'/g, "\\'");
+              const safeOrig = String(origUrl).trim().replace(/'/g, "\\'");
+              const title = `Peminjaman ${l.ID_Peminjaman} — ${lbl}`.replace(/'/g, "\\'");
+              return `
+                <button type="button" class="bast-thumb-btn" onclick="openBastImageViewer('${safeDisp}', '${safeOrig}', '${title}')" title="Klik untuk memperbesar ${lbl}">
+                  <img src="${dispUrl}" alt="${lbl}" loading="lazy" />
+                  <span>${lbl}</span>
+                </button>
+              `;
+            })
+            .join('')}</div>`
+        : '';
+      const kmAkhirInfo = l.KM_Akhir ? `<br><small>KM Akhir: ${Number(l.KM_Akhir).toLocaleString('id-ID')} km</small>` : '';
+
       return `
         <tr>
           <td>${l.ID_Peminjaman}</td>
@@ -1764,7 +1789,7 @@ function renderLoansTable(loans) {
           <td><strong>${l.Keperluan || l.Tujuan || '-'}</strong></td>
           <td>
             <small>Sebelum: ${kondisiSebelum}</small><br>
-            <small>Sesudah: ${kondisiSesudah}</small>
+            <small>Sesudah: ${kondisiSesudah}</small>${kmAkhirInfo}${loanThumbsHtml}
           </td>
           <td>${l.Status || '-'}</td>
           <td>${l.Approved_By || l.Dicatat_Oleh || '-'}</td>
@@ -1779,6 +1804,29 @@ const loanAdminForm = document.getElementById('loan-admin-form');
 const btnCancelLoanAdmin = document.getElementById('btn-cancel-loan-admin');
 const laKendaraanSelect = document.getElementById('la-kendaraan');
 const laNopolInput = document.getElementById('la-nopol');
+
+const loanSlotClearers = [
+  ['sebelum1', 'la-file-sebelum-1', 'la-preview-wrap-sebelum-1', 'la-preview-img-sebelum-1', 'la-size-info-sebelum-1', 'btn-clear-la-sebelum-1', 'Foto Kondisi Sebelum 1'],
+  ['sebelum2', 'la-file-sebelum-2', 'la-preview-wrap-sebelum-2', 'la-preview-img-sebelum-2', 'la-size-info-sebelum-2', 'btn-clear-la-sebelum-2', 'Foto Kondisi Sebelum 2'],
+  ['sebelum3', 'la-file-sebelum-3', 'la-preview-wrap-sebelum-3', 'la-preview-img-sebelum-3', 'la-size-info-sebelum-3', 'btn-clear-la-sebelum-3', 'Foto Kondisi Sebelum 3'],
+  ['sesudah1', 'la-file-sesudah-1', 'la-preview-wrap-sesudah-1', 'la-preview-img-sesudah-1', 'la-size-info-sesudah-1', 'btn-clear-la-sesudah-1', 'Foto Kondisi Sesudah 1'],
+  ['sesudah2', 'la-file-sesudah-2', 'la-preview-wrap-sesudah-2', 'la-preview-img-sesudah-2', 'la-size-info-sesudah-2', 'btn-clear-la-sesudah-2', 'Foto Kondisi Sesudah 2'],
+  ['sesudah3', 'la-file-sesudah-3', 'la-preview-wrap-sesudah-3', 'la-preview-img-sesudah-3', 'la-size-info-sesudah-3', 'btn-clear-la-sesudah-3', 'Foto Kondisi Sesudah 3']
+].map(([key, fileInputId, previewWrapId, previewImgId, sizeInfoId, clearBtnId, label]) =>
+  bindImageUploadSlot({
+    fileInputId,
+    previewWrapId,
+    previewImgId,
+    sizeInfoId,
+    clearBtnId,
+    label,
+    onChange: (val) => { compressedLoanFiles[key] = val; }
+  })
+);
+
+function clearLoanFilesInput() {
+  loanSlotClearers.forEach((fn) => fn());
+}
 
 function populateAvailableAdminLoanVehicles(selectedId = '') {
   if (!laKendaraanSelect) return;
@@ -1817,6 +1865,7 @@ window.openLoanAdminModal = function (idPeminjaman, mode) {
   if (!l || !loanAdminForm) return;
 
   loanAdminForm.reset();
+  clearLoanFilesInput();
   document.getElementById('la-id-peminjaman').value = idPeminjaman;
   document.getElementById('la-mode').value = mode;
 
@@ -1843,18 +1892,27 @@ window.openLoanAdminModal = function (idPeminjaman, mode) {
   const wrapStatus = document.getElementById('wrap-la-status');
   const wrapTambahan = document.getElementById('wrap-la-tambahan-waktu');
   const wrapKembali = document.getElementById('wrap-la-tgl-kembali');
+  const wrapKmAkhir = document.getElementById('wrap-la-km-akhir');
   const wrapSesudah = document.getElementById('wrap-la-kondisi-sesudah');
+  const wrapFotoSebelum = document.getElementById('wrap-la-foto-sebelum');
+  const wrapFotoSesudah = document.getElementById('wrap-la-foto-sesudah');
 
   const inputSebelum = document.getElementById('la-kondisi-sebelum');
   const inputTambahan = document.getElementById('la-tambahan-waktu');
   const inputKembali = document.getElementById('la-tgl-kembali');
+  const inputKmAkhir = document.getElementById('la-km-akhir');
   const inputSesudah = document.getElementById('la-kondisi-sesudah');
   const selectStatus = document.getElementById('la-status');
   const titleEl = document.getElementById('loan-admin-title');
 
+  const vUnit = cacheVehicles.find((vh) => vh.ID_Kendaraan === l.ID_Kendaraan);
   inputSebelum.value = l.Kondisi_Sebelum || '';
   inputTambahan.value = formatDateInput(l.Tambahan_Waktu);
   inputKembali.value = formatDateInput(l.Tgl_Kembali_Aktual) || new Date().toISOString().slice(0, 10);
+  if (inputKmAkhir) {
+    inputKmAkhir.value = l.KM_Akhir || (vUnit ? vUnit.Odometer_Terakhir || '' : '');
+    inputKmAkhir.placeholder = vUnit ? `Odometer saat ini: ${vUnit.Odometer_Terakhir || 0} km` : 'Contoh: 45800';
+  }
   inputSesudah.value = l.Kondisi_Kembali || '';
 
   const isApprove = mode === 'approve';
@@ -1867,12 +1925,16 @@ window.openLoanAdminModal = function (idPeminjaman, mode) {
   wrapStatus.classList.toggle('hidden', !isApprove);
   wrapTambahan.classList.toggle('hidden', isReturn);
   wrapKembali.classList.toggle('hidden', !isReturn);
+  if (wrapKmAkhir) wrapKmAkhir.classList.toggle('hidden', !isReturn);
   wrapSesudah.classList.toggle('hidden', !isReturn);
+  if (wrapFotoSebelum) wrapFotoSebelum.classList.toggle('hidden', !isApprove);
+  if (wrapFotoSesudah) wrapFotoSesudah.classList.toggle('hidden', !isReturn);
 
   laKendaraanSelect.required = isApprove;
   inputSebelum.required = isApprove;
   inputTambahan.required = isExtend;
   inputKembali.required = isReturn;
+  if (inputKmAkhir) inputKmAkhir.required = isReturn;
   inputSesudah.required = isReturn;
 
   if (isApprove) {
@@ -1903,7 +1965,23 @@ if (loanAdminForm) {
     const mode = document.getElementById('la-mode').value;
     const loan = cacheLoans.find((item) => item.ID_Peminjaman === idPeminjaman);
 
-    const payload = { id_peminjaman: idPeminjaman };
+    const payload = {
+      id_peminjaman: idPeminjaman,
+      loan_folder_id: BAST_GDRIVE_FOLDER_ID
+    };
+
+    const buildLoanPhotoList = (keys, prefix) =>
+      keys
+        .map((k, idx) => {
+          const f = compressedLoanFiles[k];
+          if (!f) return null;
+          return {
+            base64: f.base64,
+            file_name: `${prefix}_${idPeminjaman}_${idx + 1}.jpg`,
+            mime_type: 'image/jpeg'
+          };
+        })
+        .filter(Boolean);
 
     if (mode === 'approve') {
       payload.id_kendaraan = laKendaraanSelect.value;
@@ -1911,18 +1989,24 @@ if (loanAdminForm) {
       payload.status = document.getElementById('la-status').value;
       const tambahan = document.getElementById('la-tambahan-waktu').value;
       if (tambahan) payload.tambahan_waktu = tambahan;
+      const filesSebelum = buildLoanPhotoList(['sebelum1', 'sebelum2', 'sebelum3'], 'PINJAM_SEBELUM');
+      if (filesSebelum.length) payload.files_sebelum = filesSebelum;
     } else if (mode === 'extend') {
       payload.status = loan ? loan.Status : 'Sedang_Dipakai';
       payload.tambahan_waktu = document.getElementById('la-tambahan-waktu').value;
     } else if (mode === 'return') {
       payload.status = 'Selesai';
       payload.tgl_kembali_aktual = document.getElementById('la-tgl-kembali').value;
+      payload.km_akhir = Number(document.getElementById('la-km-akhir').value || 0);
       payload.kondisi_kembali = document.getElementById('la-kondisi-sesudah').value.trim();
+      const filesSesudah = buildLoanPhotoList(['sesudah1', 'sesudah2', 'sesudah3'], 'PINJAM_SESUDAH');
+      if (filesSesudah.length) payload.files_sesudah = filesSesudah;
     }
 
     try {
       await Api.updateLoanStatus(payload);
       loanAdminForm.reset();
+      clearLoanFilesInput();
       closeModal('modal-loan-admin');
       showNotice('success', 'Data peminjaman berhasil diperbarui.');
       await loadAllData();
@@ -2398,3 +2482,53 @@ if (btnGenerateReport) btnGenerateReport.addEventListener('click', renderReportP
 if (rJenisLaporan) rJenisLaporan.addEventListener('change', renderReportPreview);
 if (btnPrintReport) btnPrintReport.addEventListener('click', printExecutiveReport);
 if (btnExportReportCsv) btnExportReportCsv.addEventListener('click', exportReportToCsv);
+
+/* ==================== PILIHAN UPLOAD FILE / FOTO KAMERA REAL-TIME ==================== */
+(function enhanceFileInputsWithCamera() {
+  const fileInputs = document.querySelectorAll('input[type="file"]');
+  fileInputs.forEach((input) => {
+    if (input.dataset.cameraEnhanced === '1') return;
+    input.dataset.cameraEnhanced = '1';
+
+    const camInput = document.createElement('input');
+    camInput.type = 'file';
+    camInput.accept = 'image/*';
+    camInput.setAttribute('capture', 'environment');
+    camInput.className = 'hidden';
+
+    camInput.addEventListener('change', () => {
+      const file = camInput.files && camInput.files[0];
+      if (!file) return;
+      try {
+        const dt = new DataTransfer();
+        dt.items.add(file);
+        input.files = dt.files;
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+      } catch (_) {
+        alert('Browser tidak mendukung pemindahan file kamera otomatis. Silakan gunakan tombol Upload File.');
+      }
+      camInput.value = '';
+    });
+
+    const bar = document.createElement('div');
+    bar.className = 'upload-mode-bar';
+
+    const btnUpload = document.createElement('button');
+    btnUpload.type = 'button';
+    btnUpload.className = 'btn btn-secondary btn-sm';
+    btnUpload.textContent = 'Upload File';
+    btnUpload.addEventListener('click', () => input.click());
+
+    const btnCamera = document.createElement('button');
+    btnCamera.type = 'button';
+    btnCamera.className = 'btn btn-accent btn-sm';
+    btnCamera.textContent = 'Foto Kamera';
+    btnCamera.addEventListener('click', () => camInput.click());
+
+    bar.appendChild(btnUpload);
+    bar.appendChild(btnCamera);
+
+    input.insertAdjacentElement('afterend', bar);
+    bar.insertAdjacentElement('afterend', camInput);
+  });
+})();
