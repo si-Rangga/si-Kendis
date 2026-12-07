@@ -721,3 +721,15 @@ th {
   justify-content: flex-end;
   width: 100%;
 }
+
+.upload-mode-bar {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.upload-mode-bar .btn {
+  padding: 5px 10px;
+  font-size: 0.76rem;
+}
